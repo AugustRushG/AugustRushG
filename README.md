@@ -13,12 +13,10 @@ PhD candidate at **Deakin University** (2024 – 2027) working on video understa
 - Object and ball tracking in sports video
 
 #### Selected publications (first author)
-- **Specialize Before Fusion: Modality-Specific Routing for Multimodal Video Highlight Detection** · ICLR 2027 (under review)
 - **Temporal Feature Distillation for Label-Efficient Precise Event Spotting** · ACM MM 2026 · [code](https://github.com/AugustRushG/ACM_TFD)
 - **Multi-Focus Temporal Shifting for Precise Event Spotting** · ICME 2026 · [code](https://github.com/AugustRushG/MFS)
 - **TOTNet: Occlusion-Aware Temporal Tracking for Robust Ball Detection in Sports Videos** · CVIU 2026 · [code](https://github.com/AugustRushG/TOTNet)
 - **Audio for Sports Highlight Detection: A Comparative Empirical Study** · MMSports @ ACM MM 2026
-- **Deep Learning for Sports Video Event Detection: Tasks, Datasets, Methods, and Challenges** · IEEE TETCI (under review)
 
 #### Projects
 - [**TTA_Project**](https://github.com/AugustRushG/TTA_Project): turns table tennis match video into coded Sportscode XML (scores, serves, shots, bounce locations).

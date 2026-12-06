@@ -532,7 +532,7 @@
     .pub-summary { color: var(--muted); font-size: 0.92rem; margin-top: 8px; max-width: 68ch; }
     .pub-links { display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
     .pub-links .pub-link { text-align: center; }
-    .rank, .status {
+    .rank {
       font-family: var(--font-mono);
       font-size: 0.72rem;
       padding: 1px 7px;
@@ -540,7 +540,6 @@
       border: 1px solid var(--line);
       color: var(--fg);
     }
-    .status { border-style: dashed; color: var(--muted); }
 
     .sub-grid {
       display: grid;
@@ -744,22 +743,6 @@
           <h2 class="section-title">Selected publications</h2>
           <p class="section-note">All first-authored.</p>
           <ul class="pub-list">
-            <li class="publication">
-              <div>
-                <h3>Specialize Before Fusion: Modality-Specific Routing for Multimodal Video Highlight Detection</h3>
-                <div class="pub-meta">
-                  <span class="venue-tag">ICLR 2027</span>
-                  <span class="status">Under review</span>
-                  <span>International Conference on Learning Representations</span>
-                </div>
-                <p class="pub-summary">
-                  Learns separate visual and audio temporal representations, then fuses them with
-                  time-varying routing weights, optionally conditioned on a text query. State of the art
-                  on four benchmarks, up to +6.9 mAP over the strongest baseline at lower inference cost.
-                </p>
-              </div>
-              <div class="pub-links"></div>
-            </li>
 
             <li class="publication">
               <div>
@@ -836,23 +819,6 @@
               </div>
             </li>
 
-            <li class="publication">
-              <div>
-                <h3>Deep Learning for Sports Video Event Detection: Tasks, Datasets, Methods, and Challenges</h3>
-                <div class="pub-meta">
-                  <span class="venue-tag">IEEE TETCI</span>
-                  <span class="status">Under review</span>
-                  <span>Transactions on Emerging Topics in Computational Intelligence</span>
-                </div>
-                <p class="pub-summary">
-                  A survey with a taxonomy of methods and datasets for action and event spotting, and
-                  open challenges for the field.
-                </p>
-              </div>
-              <div class="pub-links">
-                <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=KW7koRoAAAAJ&amp;citation_for_view=KW7koRoAAAAJ%3Au5HHmVD_uO8C" target="_blank" rel="noopener">Paper ↗</a>
-              </div>
-            </li>
           </ul>
         </div>
       </div>
@@ -891,8 +857,8 @@
               <div class="exp-role">Research Intern · Sydney</div>
               <p>
                 Led research on multimodal video representation learning for long-form video, from
-                problem formulation to large-scale experiments. Led to an ACM Multimedia paper, an
-                invention disclosure and a first-author ICLR 2027 submission.
+                problem formulation to large-scale experiments. Led to an ACM Multimedia paper and an
+                invention disclosure.
               </p>
             </li>
             <li class="exp">
