@@ -528,6 +528,51 @@
       gap: 12px;
     }
 
+    .section-note { color: var(--muted); font-size: 0.9rem; margin: -24px 0 20px; }
+    .pub-summary { color: var(--muted); font-size: 0.92rem; margin-top: 8px; max-width: 68ch; }
+    .pub-links { display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
+    .pub-links .pub-link { text-align: center; }
+    .rank, .status {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 1px 7px;
+      border-radius: 3px;
+      border: 1px solid var(--line);
+      color: var(--fg);
+    }
+    .status { border-style: dashed; color: var(--muted); }
+
+    .sub-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 40px;
+      margin-top: 56px;
+      padding-top: 40px;
+      border-top: 1px solid var(--line);
+    }
+    .sub-title {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+    .sub-title + .chips + .sub-title { margin-top: 28px; }
+    .edu-list { list-style: none; display: grid; gap: 18px; }
+    .edu-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+    .edu-head .mono { color: var(--muted); white-space: nowrap; }
+    .edu-meta { color: var(--muted); font-size: 0.92rem; }
+    .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+    .chips li {
+      font-size: 0.85rem;
+      padding: 4px 10px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--surface);
+    }
+    @media (max-width: 860px) { .sub-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 520px) { .pub-links { flex-direction: row; } }
+
     /* ---------- Responsive ---------- */
 
     @media (max-width: 860px) {
@@ -580,9 +625,9 @@
           <p class="hero-title">PhD Researcher in Video Understanding &amp; Multimodal Learning</p>
 
           <p class="hero-description">
-            I develop machine learning methods for understanding long-form video, with a focus on
-            multimodal learning, temporal modelling, video summarisation, event detection, object
-            tracking, and self- and semi-supervised learning.
+            I build machine learning models that understand long-form video: spotting events to the
+            frame, tracking fast objects, fusing vision, audio and language, and reasoning over video
+            with vision-language models.
           </p>
 
           <div class="hero-links">
@@ -595,7 +640,7 @@
 
         <figure class="profile">
           <img src="assets/profile.jpg" alt="Portrait of Hao Xu" />
-          <figcaption class="mono"><span>Deakin University</span><span>Melbourne</span></figcaption>
+          <figcaption class="mono"><span>Deakin University</span><span>PhD · 2024–27</span></figcaption>
         </figure>
       </div>
     </header>
@@ -629,22 +674,22 @@
           <h2 class="section-title">Understanding complex events in long-form video.</h2>
           <div class="prose">
             <p>
-              I am a PhD candidate at <strong>Deakin University</strong>, supervised by Associate
-              Professor Sunil Aryal. My research lies at the intersection of computer vision and
-              multimodal machine learning, with a particular focus on video understanding. I develop
-              models that identify and localise important events in long-form video, while exploring
-              how visual, audio, and language information can be combined to support richer temporal
-              understanding.
+              I am a PhD candidate at <strong>Deakin University</strong> (Aug 2024 – expected Mar 2027),
+              supervised by Associate Professor Sunil Aryal. My research is in computer vision for video
+              understanding: temporal modelling, event detection, object tracking, self- and
+              semi-supervised and multimodal learning, and video-language models.
             </p>
             <p>
-              My broader interests include video-language models, temporal localisation, video
-              summarisation, multimodal reasoning, event detection, and efficient learning from
-              limited annotations.
+              My PhD is an industry partnership with <strong>Paralympics Australia</strong> and
+              <strong>Table Tennis Australia</strong>, where I build models that detect events and track
+              the ball in match video. I also study efficient video-language models for dense video
+              understanding, and how using more frames can improve accuracy while keeping compute low.
             </p>
             <p>
-              I have also worked with industry research teams, including <strong>Dolby
-              Laboratories</strong>, on multimodal video understanding and automated highlight
-              detection.
+              I am currently an Agentic Research Intern at <strong>Champion Data</strong>, building
+              VLM agents for video question answering and benchmarks for how reliable they are. Before
+              that I was a Research Intern at <strong>Dolby Laboratories</strong>, working on
+              multimodal representation learning for long-form video.
             </p>
           </div>
         </div>
@@ -659,31 +704,31 @@
           <h2 class="section-title">Research interests</h2>
           <div class="research-grid">
             <div class="research-item">
-              <h3>Vision-Language Models</h3>
+              <h3>Vision-Language Models &amp; Agents</h3>
               <p>
-                Exploring vision-language models for long-form video understanding, with a focus on
-                efficient frame selection, temporal reasoning, and grounding language queries in video.
+                Efficient vision-language models for long-form video: frame selection, temporal
+                reasoning, grounding language queries, and agents that reason over video with tools.
               </p>
             </div>
             <div class="research-item">
               <h3>Multimodal Video Understanding</h3>
               <p>
-                Learning representations from visual, audio, and language signals to better understand
-                complex temporal events in video.
+                Learning visual, audio and language representations for complex temporal events, and
+                fusing them for highlight detection.
               </p>
             </div>
             <div class="research-item">
-              <h3>Video Summarisation</h3>
+              <h3>Precise Event Spotting &amp; Tracking</h3>
               <p>
-                Identifying informative and important moments from long-form videos using multimodal
-                and context-aware models.
+                Finding the exact frame of each action in sports video, and tracking small, fast
+                objects such as the ball through occlusion.
               </p>
             </div>
             <div class="research-item">
               <h3>Self- &amp; Semi-Supervised Learning</h3>
               <p>
-                Developing learning strategies that leverage limited labelled data and large-scale
-                unlabelled video to learn robust and generalisable representations.
+                Learning robust video representations from limited labels and large amounts of
+                unlabelled video.
               </p>
             </div>
           </div>
@@ -697,38 +742,62 @@
         <div class="section-label mono"><b>03</b>Publications</div>
         <div>
           <h2 class="section-title">Selected publications</h2>
+          <p class="section-note">All first-authored.</p>
           <ul class="pub-list">
+            <li class="publication">
+              <div>
+                <h3>Specialize Before Fusion: Modality-Specific Routing for Multimodal Video Highlight Detection</h3>
+                <div class="pub-meta">
+                  <span class="venue-tag">ICLR 2027</span>
+                  <span class="status">Under review</span>
+                  <span>International Conference on Learning Representations</span>
+                </div>
+                <p class="pub-summary">
+                  Learns separate visual and audio temporal representations, then fuses them with
+                  time-varying routing weights, optionally conditioned on a text query. State of the art
+                  on four benchmarks, up to +6.9 mAP over the strongest baseline at lower inference cost.
+                </p>
+              </div>
+              <div class="pub-links"></div>
+            </li>
+
             <li class="publication">
               <div>
                 <h3>Temporal Feature Distillation for Label-Efficient Precise Event Spotting</h3>
                 <div class="pub-meta">
                   <span class="venue-tag">ACM MM 2026</span>
-                  <span>Hao Xu et al. · ACM Multimedia</span>
+                  <span class="rank">CORE A*</span>
+                  <span>ACM Multimedia · Main Conference</span>
                 </div>
+                <p class="pub-summary">
+                  A semi-supervised framework that learns temporally consistent video representations
+                  under strong and weak augmentations, with large gains when labels are scarce.
+                </p>
               </div>
-              <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=KW7koRoAAAAJ&amp;citation_for_view=KW7koRoAAAAJ%3A2osOgNQ5qMEC" target="_blank" rel="noopener">Paper ↗</a>
+              <div class="pub-links">
+                <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=KW7koRoAAAAJ&amp;citation_for_view=KW7koRoAAAAJ%3A2osOgNQ5qMEC" target="_blank" rel="noopener">Paper ↗</a>
+                <a class="pub-link" href="https://github.com/AugustRushG/ACM_TFD" target="_blank" rel="noopener">Code ↗</a>
+              </div>
             </li>
 
             <li class="publication">
               <div>
-                <h3>Multi-Focus Temporal Shifting for Precise Event Spotting in Sports Videos</h3>
+                <h3>Multi-Focus Temporal Shifting for Precise Event Spotting</h3>
                 <div class="pub-meta">
                   <span class="venue-tag">ICME 2026</span>
-                  <span>Hao Xu et al. · IEEE International Conference on Multimedia and Expo</span>
+                  <span class="rank">CORE A</span>
+                  <span>IEEE International Conference on Multimedia and Expo</span>
                 </div>
+                <p class="pub-summary">
+                  Multi-scale temporal shifts and grouped spatial attention for lightweight models.
+                  State of the art among lightweight temporal models on five benchmarks, up to +4.09 mAP
+                  with only 1.3% more parameters.
+                </p>
               </div>
-              <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=KW7koRoAAAAJ&amp;citation_for_view=KW7koRoAAAAJ%3Au-x6o8ySG0sC" target="_blank" rel="noopener">Paper ↗</a>
-            </li>
-
-            <li class="publication">
-              <div>
-                <h3>Audio for Sports Highlight Detection: A Comparative Empirical Study</h3>
-                <div class="pub-meta">
-                  <span class="venue-tag">MMSports 2026</span>
-                  <span>Hao Xu et al. · Workshop at ACM Multimedia</span>
-                </div>
+              <div class="pub-links">
+                <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=KW7koRoAAAAJ&amp;citation_for_view=KW7koRoAAAAJ%3Au-x6o8ySG0sC" target="_blank" rel="noopener">Paper ↗</a>
+                <a class="pub-link" href="https://github.com/AugustRushG/MFS" target="_blank" rel="noopener">Code ↗</a>
               </div>
-              <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=KW7koRoAAAAJ&amp;citation_for_view=KW7koRoAAAAJ:qjMakFHDy7sC" target="_blank" rel="noopener">Paper ↗</a>
             </li>
 
             <li class="publication">
@@ -736,10 +805,53 @@
                 <h3>TOTNet: Occlusion-Aware Temporal Tracking for Robust Ball Detection in Sports Videos</h3>
                 <div class="pub-meta">
                   <span class="venue-tag">CVIU 2026</span>
-                  <span>Hao Xu et al. · Computer Vision and Image Understanding</span>
+                  <span class="rank">Q1 Journal</span>
+                  <span>Computer Vision and Image Understanding</span>
                 </div>
+                <p class="pub-summary">
+                  Combines 3D/2D CNNs with temporal modelling to recover small, fast-moving balls
+                  through full occlusion, with an occlusion-focused evaluation protocol.
+                </p>
               </div>
-              <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=KW7koRoAAAAJ&amp;citation_for_view=KW7koRoAAAAJ:d1gkVwhDpl0C" target="_blank" rel="noopener">Paper ↗</a>
+              <div class="pub-links">
+                <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=KW7koRoAAAAJ&amp;citation_for_view=KW7koRoAAAAJ%3Ad1gkVwhDpl0C" target="_blank" rel="noopener">Paper ↗</a>
+                <a class="pub-link" href="https://github.com/AugustRushG/TOTNet" target="_blank" rel="noopener">Code · 60+ ★</a>
+              </div>
+            </li>
+
+            <li class="publication">
+              <div>
+                <h3>Audio for Sports Highlight Detection: A Comparative Empirical Study</h3>
+                <div class="pub-meta">
+                  <span class="venue-tag">MMSports 2026</span>
+                  <span>Workshop at ACM Multimedia</span>
+                </div>
+                <p class="pub-summary">
+                  Shows a lightweight audio-only model can beat several audio-visual approaches;
+                  audio-visual fusion reaches 46.92 mAP, and commentary and background event sounds are complementary.
+                </p>
+              </div>
+              <div class="pub-links">
+                <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=KW7koRoAAAAJ&amp;citation_for_view=KW7koRoAAAAJ%3AUeHWp8X0CEIC" target="_blank" rel="noopener">Paper ↗</a>
+              </div>
+            </li>
+
+            <li class="publication">
+              <div>
+                <h3>Deep Learning for Sports Video Event Detection: Tasks, Datasets, Methods, and Challenges</h3>
+                <div class="pub-meta">
+                  <span class="venue-tag">IEEE TETCI</span>
+                  <span class="status">Under review</span>
+                  <span>Transactions on Emerging Topics in Computational Intelligence</span>
+                </div>
+                <p class="pub-summary">
+                  A survey with a taxonomy of methods and datasets for action and event spotting, and
+                  open challenges for the field.
+                </p>
+              </div>
+              <div class="pub-links">
+                <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=KW7koRoAAAAJ&amp;citation_for_view=KW7koRoAAAAJ%3Au5HHmVD_uO8C" target="_blank" rel="noopener">Paper ↗</a>
+              </div>
             </li>
           </ul>
         </div>
@@ -754,36 +866,81 @@
           <h2 class="section-title">Research &amp; industry</h2>
           <ol class="timeline">
             <li class="exp current">
-              <div class="exp-date mono">Present</div>
-              <h3>Deakin University</h3>
-              <div class="exp-role">PhD Candidate</div>
+              <div class="exp-date mono">Nov 2026 – Present</div>
+              <h3>Champion Data</h3>
+              <div class="exp-role">Agentic Research Intern · Melbourne</div>
               <p>
-                Researching video understanding, multimodal learning, temporal modelling, video
-                summarisation, and event detection.
+                Designing evaluation pipelines and benchmarks for the accuracy, reliability and failure
+                modes of vision-language models on video tasks, and building VLM agents that answer
+                questions about long-form video with multi-step reasoning and tool use.
+              </p>
+            </li>
+            <li class="exp current">
+              <div class="exp-date mono">Aug 2024 – Present</div>
+              <h3>Paralympics Australia &amp; Table Tennis Australia</h3>
+              <div class="exp-role">PhD Researcher, Industry Partnership · Deakin University</div>
+              <p>
+                Leading applied computer vision research on event detection and occlusion-aware ball
+                tracking, training models on multi-GPU HPC clusters, and designing the annotation
+                protocols for large-scale video labelling.
               </p>
             </li>
             <li class="exp">
-              <div class="exp-date mono">2026</div>
+              <div class="exp-date mono">May – Sep 2026</div>
               <h3>Dolby Laboratories</h3>
-              <div class="exp-role">Research Intern · Sydney, Australia</div>
+              <div class="exp-role">Research Intern · Sydney</div>
               <p>
-                Researched multimodal video understanding and automated highlight detection for
-                long-form video using visual, audio, and language representations.
+                Led research on multimodal video representation learning for long-form video, from
+                problem formulation to large-scale experiments. Led to an ACM Multimedia paper, an
+                invention disclosure and a first-author ICLR 2027 submission.
               </p>
             </li>
             <li class="exp">
               <div class="exp-date mono">Jul – Oct 2023</div>
-              <h3>Agriculture Victoria</h3>
-              <div class="exp-role">R&amp;D Engineer Intern</div>
-              <p>Developed research software and web-based tools supporting agricultural R&amp;D workflows.</p>
+              <h3>Agriculture Victoria Research</h3>
+              <div class="exp-role">R&amp;D Engineer Intern · Melbourne</div>
+              <p>
+                Built and deployed a full-stack web app (JavaScript, Python Flask) on Azure, using cloud
+                APIs to automate data mapping.
+              </p>
             </li>
             <li class="exp">
               <div class="exp-date mono">Dec 2022 – Feb 2023</div>
               <h3>NIO</h3>
-              <div class="exp-role">Software Engineer Intern</div>
-              <p>Worked on software testing and engineering infrastructure using Python and automated testing tools.</p>
+              <div class="exp-role">Software Engineer Intern · Shanghai</div>
+              <p>Built automated testing tools with Pytest, improving testing efficiency by 10%.</p>
             </li>
           </ol>
+
+          <div class="sub-grid">
+            <div>
+              <h3 class="sub-title mono">Education</h3>
+              <ul class="edu-list">
+                <li>
+                  <div class="edu-head"><strong>Doctor of Philosophy</strong><span class="mono">2024 – 2027</span></div>
+                  <div class="edu-meta">Deakin University · expected Mar 2027</div>
+                </li>
+                <li>
+                  <div class="edu-head"><strong>Master of IT</strong><span class="mono">2024</span></div>
+                  <div class="edu-meta">The University of Melbourne · with Distinction. Thesis on segmenting Type B aortic dissections with computer vision.</div>
+                </li>
+                <li>
+                  <div class="edu-head"><strong>Bachelor of Science</strong><span class="mono">2022</span></div>
+                  <div class="edu-meta">The University of Melbourne · Computing and Software Systems</div>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="sub-title mono">Reviewing</h3>
+              <ul class="chips">
+                <li>ICLR 2027</li><li>AAAI 2027</li><li>ICASSP 2027</li><li>ACM MM 2026</li><li>ICONIP 2026</li>
+              </ul>
+              <h3 class="sub-title mono">Tools</h3>
+              <ul class="chips">
+                <li>PyTorch</li><li>TensorFlow</li><li>OpenCV</li><li>Python</li><li>C++</li><li>HPC clusters</li><li>Azure · AWS · GCP</li>
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
     </section>
