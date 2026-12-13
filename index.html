@@ -496,6 +496,183 @@
 
     .research-item p { color: var(--muted); font-size: 0.95rem; }
 
+    /* ---------- Video QA demo (illustrative) ---------- */
+
+    .vlm-demo {
+      margin-top: 40px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .vlm-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .vlm-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .vlm-tabs button {
+      font: inherit;
+      color: var(--muted);
+      background: none;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px 10px;
+      cursor: pointer;
+    }
+
+    .vlm-tabs button[aria-pressed="true"] {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .vlm-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    }
+
+    .vlm-chat {
+      padding: 18px 16px;
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-height: 300px;
+    }
+
+    .vlm-chat .who {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .vlm-chat .bubble {
+      font-size: 0.92rem;
+      line-height: 1.5;
+      padding: 9px 12px;
+      border-radius: 6px;
+    }
+
+    .vlm-chat .user .bubble { background: var(--frame); min-height: 2.4em; }
+    .vlm-chat .model .bubble { border: 1px solid var(--accent); background: var(--accent-soft); }
+    .vlm-chat .model { opacity: 0; transition: opacity 0.4s; }
+    .vlm-chat .model.on { opacity: 1; }
+
+    .vlm-steps { list-style: none; font-size: 0.72rem; color: var(--muted); display: grid; gap: 5px; }
+    .vlm-steps li::before { content: "› "; color: var(--accent); }
+    .vlm-steps li { animation: vlm-in 0.3s ease both; }
+
+    @keyframes vlm-in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+
+    .vlm-video { padding: 18px 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+
+    .vlm-meta { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--muted); }
+
+    .match-bar {
+      position: relative;
+      height: 84px;
+      background: var(--frame);
+      border: 1px solid var(--frame-edge);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .match-bar .bar {
+      position: absolute;
+      bottom: 0;
+      width: 2px;
+      margin-left: -1px;
+      background: var(--muted);
+      opacity: 0.55;
+      transition: opacity 0.4s, background 0.4s;
+    }
+
+    .match-bar .sep {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      border-left: 1px dashed var(--frame-edge);
+    }
+
+    .match-bar .sep span {
+      position: absolute;
+      top: 3px;
+      left: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .match-bar .pin {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      border-left: 1px dashed var(--accent);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .match-bar.done .bar { opacity: 0.18; }
+    .match-bar.done .bar.hl { opacity: 1; background: var(--accent); }
+    .match-bar.done .pin { opacity: 1; }
+
+    .match-bar .scan {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--fg);
+      opacity: 0;
+      left: 0;
+    }
+
+    .vlm-ticks { display: flex; justify-content: space-between; font-size: 0.66rem; color: var(--muted); }
+
+    .vlm-zoom {
+      border-top: 1px dashed var(--line);
+      padding-top: 12px;
+      min-height: 64px;
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .vlm-zoom.on { opacity: 1; }
+    .vlm-zoom .cap { font-size: 0.68rem; color: var(--muted); margin-bottom: 8px; }
+    .vlm-zoom .row { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+
+    .vlm-zoom .shot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1.5px solid var(--muted);
+    }
+
+    .vlm-zoom .shot.a { border-color: var(--accent); }
+    .vlm-zoom .shot.end { background: var(--accent); border-color: var(--accent); }
+
+    .vlm-zoom .pill {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 2px 8px;
+      border-radius: 3px;
+      border: 1px solid var(--frame-edge);
+      color: var(--muted);
+    }
+
+    .vlm-zoom .pill.win { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+
     /* Publications */
     .pub-list { list-style: none; }
 
@@ -675,6 +852,8 @@
       .section-grid { grid-template-columns: 1fr; }
       .section-label { padding-top: 0; margin-bottom: 14px; }
       .research-grid { grid-template-columns: 1fr; }
+      .vlm-body { grid-template-columns: 1fr; }
+      .vlm-chat { border-right: 0; border-bottom: 1px solid var(--line); min-height: 0; }
       .frames { grid-template-columns: repeat(12, minmax(0, 1fr)); }
       .frame:nth-child(n + 13) { display: none; }
       .strip { --label-w: 64px; --label-gap: 10px; }
@@ -883,6 +1062,30 @@
                 Learning robust video representations from limited labels and large amounts of
                 unlabelled video.
               </p>
+            </div>
+          </div>
+
+          <div class="vlm-demo" id="vlm-demo">
+            <div class="vlm-head mono">
+              <span>Asking questions about a full match · illustrative example</span>
+              <div class="vlm-tabs" role="group" aria-label="Example questions">
+                <button type="button" data-q="0">Longest rally</button>
+                <button type="button" data-q="1">Timeout</button>
+                <button type="button" data-q="2">Shots on target</button>
+              </div>
+            </div>
+            <div class="vlm-body">
+              <div class="vlm-chat">
+                <div class="user"><span class="who mono">You</span><div class="bubble vlm-q"></div></div>
+                <ul class="vlm-steps mono"></ul>
+                <div class="model"><span class="who mono">Model</span><div class="bubble vlm-a"></div></div>
+              </div>
+              <div class="vlm-video" aria-hidden="true">
+                <div class="vlm-meta mono"><span class="vlm-clip"></span><span class="vlm-found"></span></div>
+                <div class="match-bar"><div class="vlm-bars"></div><div class="pin"></div><div class="scan"></div></div>
+                <div class="vlm-ticks mono"><span>00:00</span><span class="vlm-mid"></span><span class="vlm-end"></span></div>
+                <div class="vlm-zoom"><div class="cap mono"></div><div class="row"></div></div>
+              </div>
             </div>
           </div>
         </div>
@@ -1246,6 +1449,194 @@
         requestAnimationFrame(tick);
       }
       requestAnimationFrame(tick);
+    })();
+  </script>
+  <script>
+    // Video QA demo: illustrative questions over a made-up match, not real results.
+    (function () {
+      var root = document.getElementById("vlm-demo");
+      if (!root) return;
+
+      function rng(seed) {
+        return function () {
+          seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
+          var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      function mmss(sec) {
+        var m = Math.floor(sec / 60), s = Math.round(sec % 60);
+        return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+      }
+
+      // A made-up five-game table tennis match: each rally is a bar, its height the number of shots.
+      var TT_LEN = 3500, LONG_AT = 2472, TIMEOUT_AT = 1985;
+      var games = [[0, 700], [760, 1460], [1520, 2220], [2280, 2980], [3040, 3500]];
+      var r = rng(7), rallies = [];
+      games.forEach(function (g) {
+        for (var t = g[0] + 20; t < g[1] - 10; t += 10 + r() * 12) {
+          rallies.push({ t: t, shots: 2 + Math.floor(Math.pow(r(), 2.2) * 11) });
+        }
+      });
+      rallies = rallies.filter(function (x) { return Math.abs(x.t - LONG_AT) > 14; });
+      rallies.push({ t: LONG_AT, shots: 23, longest: true });
+      rallies.sort(function (a, b) { return a.t - b.t; });
+      var longestIdx = rallies.findIndex(function (x) { return x.longest; }) + 1;
+      rallies.filter(function (x) { return x.t > TIMEOUT_AT; }).slice(0, 5)
+        .forEach(function (x) { x.afterTo = true; });
+      var ttSeps = games.map(function (g, i) { return { t: i ? g[0] - 30 : 0, label: "G" + (i + 1) }; });
+
+      // A made-up soccer match: each shot is a bar, taller if it was on target.
+      var SO_LEN = 5640, HT = 2700;
+      var shots = [[600, 0], [1220, 1], [1810, 0], [2300, 0], [2650, 1], [3130, 1], [3420, 0],
+                   [3707, 1], [4100, 0], [4443, 1], [4900, 0], [5310, 1]];
+
+      var dots = [];
+      for (var i = 0; i < 23; i++) dots.push('<span class="shot' + (i % 2 ? " a" : "") + (i === 22 ? " end" : "") + '"></span>');
+
+      var QUESTIONS = [
+        {
+          clip: "Table tennis · " + mmss(TT_LEN), len: TT_LEN, from: 0,
+          q: "What was the longest rally in this match, and how did it end?",
+          steps: ["Sampling 2 frames/s across " + mmss(TT_LEN),
+                  "Detecting rallies: " + rallies.length + " found",
+                  "Counting shots in each rally",
+                  "Longest: rally " + longestIdx + ", 23 shots"],
+          found: rallies.length + " rallies",
+          bars: rallies.map(function (x) { return { t: x.t, h: x.shots / 23, hl: x.longest }; }),
+          seps: ttSeps, pin: LONG_AT,
+          zoomCap: "Rally " + longestIdx + " · 41:12 · 23 shots",
+          zoom: dots.join("") + '<span class="pill win">B · into the net</span>',
+          a: "Rally " + longestIdx + " in game 4, at 41:12. It lasted 23 shots (about 26 s) and ended when " +
+             "Player B's backhand went into the net, giving Player A the point."
+        },
+        {
+          clip: "Table tennis · " + mmss(TT_LEN), len: TT_LEN, from: 0,
+          q: "When did Player B call their timeout, and what happened after it?",
+          steps: ["Looking for the umpire's timeout signal",
+                  "Timeout found at 33:05 (game 3)",
+                  "Reading the scoreboard for the next 5 points"],
+          found: "1 timeout",
+          bars: rallies.map(function (x) { return { t: x.t, h: x.shots / 23, hl: x.afterTo }; }),
+          seps: ttSeps, pin: TIMEOUT_AT,
+          zoomCap: "Score after the timeout (B–A)",
+          zoom: ['<span class="pill win">7–9</span>', '<span class="pill win">8–9</span>', '<span class="pill">8–10</span>',
+                 '<span class="pill win">9–10</span>', '<span class="pill win">10–10</span>'].join(""),
+          a: "At 33:05 in game 3, with Player B trailing 6–9. After the timeout Player B won 4 of the next 5 points to level at 10–10."
+        },
+        {
+          clip: "Soccer · " + mmss(SO_LEN), len: SO_LEN, from: HT,
+          q: "Show me every shot on target in the second half.",
+          steps: ["Restricting the search to 45:00 – " + mmss(SO_LEN),
+                  "Detecting shots: 7 found",
+                  "Checking which were on target: 4"],
+          found: "4 on target",
+          bars: shots.map(function (x) { return { t: x[0], h: x[1] ? 0.85 : 0.45, hl: x[1] && x[0] > HT }; }),
+          seps: [{ t: 0, label: "1st half" }, { t: HT, label: "2nd half" }], pin: 4443,
+          zoomCap: "Second-half shots on target",
+          zoom: ['<span class="pill">52:10 saved</span>', '<span class="pill">61:47 saved</span>',
+                 '<span class="pill win">74:03 goal</span>', '<span class="pill">88:30 saved</span>'].join(""),
+          a: "Four: 52:10, 61:47, 74:03 and 88:30. The one at 74:03 was a header from a cross, and it went in."
+        }
+      ];
+
+      var el = function (c) { return root.querySelector(c); };
+      var qEl = el(".vlm-q"), aEl = el(".vlm-a"), model = el(".model"), steps = el(".vlm-steps");
+      var bar = el(".match-bar"), bars = el(".vlm-bars"), pin = el(".pin"), scan = el(".scan");
+      var zoom = el(".vlm-zoom"), tabs = root.querySelectorAll(".vlm-tabs button");
+      var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var run = 0, timers = [];
+
+      function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+
+      function setup(Q) {
+        el(".vlm-clip").textContent = Q.clip;
+        el(".vlm-found").textContent = "";
+        el(".vlm-mid").textContent = mmss(Q.len / 2);
+        el(".vlm-end").textContent = mmss(Q.len);
+        var html = "";
+        Q.seps.forEach(function (sp) {
+          html += '<div class="sep" style="left:' + (sp.t / Q.len * 100) + '%"><span>' + sp.label + "</span></div>";
+        });
+        Q.bars.forEach(function (b) {
+          html += '<div class="bar' + (b.hl ? " hl" : "") + '" style="left:' + (b.t / Q.len * 100) +
+                  '%;height:' + Math.max(8, b.h * 70) + '%"></div>';
+        });
+        bars.innerHTML = html;
+        pin.style.left = (Q.pin / Q.len * 100) + "%";
+        bar.classList.remove("done");
+        el(".vlm-zoom .cap").textContent = Q.zoomCap;
+        el(".vlm-zoom .row").innerHTML = Q.zoom;
+        zoom.classList.remove("on");
+        model.classList.remove("on");
+        aEl.textContent = Q.a;
+        steps.innerHTML = "";
+        qEl.textContent = "";
+        scan.style.transition = "none";
+        scan.style.opacity = 0;
+        scan.style.left = (Q.from / Q.len * 100) + "%";
+      }
+
+      function finish(Q) {
+        bar.classList.add("done");
+        scan.style.opacity = 0;
+        el(".vlm-found").textContent = Q.found;
+        zoom.classList.add("on");
+        model.classList.add("on");
+      }
+
+      function show(n, auto) {
+        run++;
+        var me = run;
+        timers.forEach(clearTimeout);
+        timers = [];
+        tabs.forEach(function (b, i) { b.setAttribute("aria-pressed", i === n ? "true" : "false"); });
+        var Q = QUESTIONS[n];
+        setup(Q);
+
+        if (still) {
+          qEl.textContent = Q.q;
+          steps.innerHTML = Q.steps.map(function (x) { return "<li>" + x + "</li>"; }).join("");
+          finish(Q);
+          return;
+        }
+
+        var i = 0;
+        (function type() {
+          if (me !== run) return;
+          qEl.textContent = Q.q.slice(0, ++i);
+          if (i < Q.q.length) return later(type, 24);
+          var STEP = 750, total = STEP * Q.steps.length;
+          later(function () {
+            void scan.offsetWidth;
+            scan.style.opacity = 1;
+            scan.style.transition = "left " + total + "ms linear";
+            scan.style.left = "100%";
+          }, 250);
+          Q.steps.forEach(function (txt, k) {
+            later(function () {
+              var li = document.createElement("li");
+              li.textContent = txt;
+              steps.appendChild(li);
+            }, 250 + k * STEP);
+          });
+          later(function () { finish(Q); }, 350 + total);
+          if (auto) later(function () { show((n + 1) % QUESTIONS.length, true); }, 350 + total + 7000);
+        })();
+      }
+
+      tabs.forEach(function (b, i) {
+        b.addEventListener("click", function () { show(i, false); });
+      });
+
+      if (still || !("IntersectionObserver" in window)) { show(0, !still); return; }
+      setup(QUESTIONS[0]);
+      tabs[0].setAttribute("aria-pressed", "true");
+      var io = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) { io.disconnect(); show(0, true); }
+      }, { threshold: 0.3 });
+      io.observe(root);
     })();
   </script>
   <script data-goatcounter="https://augustrushg.goatcounter.com/count"
