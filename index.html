@@ -301,7 +301,38 @@
       white-space: nowrap;
     }
 
-    .frames { margin-top: 22px; }
+    .strip { --label-w: 92px; --label-gap: 12px; }
+
+    .tracks {
+      position: relative;
+      display: grid;
+      gap: 30px;
+      margin-top: 22px;
+    }
+
+    .track {
+      display: grid;
+      grid-template-columns: var(--label-w) minmax(0, 1fr);
+      gap: var(--label-gap);
+      align-items: center;
+    }
+
+    .track-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    .playhead-lane {
+      position: absolute;
+      top: -4px;
+      bottom: -4px;
+      left: calc(var(--label-w) + var(--label-gap));
+      right: 0;
+      pointer-events: none;
+    }
+
+    .strip .ticks { margin-left: calc(var(--label-w) + var(--label-gap)); }
 
     .ticks {
       display: flex;
@@ -320,8 +351,8 @@
 
     .playhead {
       position: absolute;
-      top: -4px;
-      bottom: -4px;
+      top: 0;
+      bottom: 0;
       width: 2px;
       background: var(--fg);
       left: 0;
@@ -582,7 +613,8 @@
       .section-label { padding-top: 0; margin-bottom: 14px; }
       .research-grid { grid-template-columns: 1fr; }
       .frames { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-      .frame:nth-child(n + 14) { display: none; }
+      .frame:nth-child(n + 13) { display: none; }
+      .strip { --label-w: 64px; --label-gap: 10px; }
       .nav-links { gap: 16px; font-size: 0.85rem; }
       .nav-links .optional { display: none; }
     }
@@ -647,20 +679,39 @@
     <!-- ========== Frame strip ========== -->
     <div class="container strip-wrap" aria-hidden="true">
       <div class="strip">
-        <div class="frames">
-          <div class="frame"></div><div class="frame"></div><div class="frame event" data-label="serve"></div>
-          <div class="frame"></div><div class="frame"></div><div class="frame"></div>
-          <div class="frame event" data-label="bounce"></div><div class="frame"></div><div class="frame"></div>
-          <div class="frame"></div><div class="frame event" data-label="forehand"></div><div class="frame"></div>
-          <div class="frame"></div><div class="frame"></div><div class="frame"></div>
-          <div class="frame event" data-label="bounce"></div><div class="frame"></div><div class="frame"></div>
-          <div class="frame"></div><div class="frame event" data-label="backhand"></div><div class="frame"></div>
-          <div class="frame"></div><div class="frame"></div><div class="frame"></div>
-          <div class="playhead"></div>
+        <div class="tracks">
+          <div class="track">
+            <span class="track-label mono">Table tennis</span>
+            <div class="frames">
+              <div class="frame"></div><div class="frame"></div><div class="frame event" data-label="serve"></div>
+              <div class="frame"></div><div class="frame"></div><div class="frame"></div>
+              <div class="frame event" data-label="bounce"></div><div class="frame"></div><div class="frame"></div>
+              <div class="frame"></div><div class="frame event" data-label="forehand"></div><div class="frame"></div>
+              <div class="frame"></div><div class="frame"></div><div class="frame"></div>
+              <div class="frame event" data-label="bounce"></div><div class="frame"></div><div class="frame"></div>
+              <div class="frame"></div><div class="frame event" data-label="backhand"></div><div class="frame"></div>
+              <div class="frame"></div><div class="frame"></div><div class="frame"></div>
+            </div>
+          </div>
+          <div class="track">
+            <span class="track-label mono">Soccer</span>
+            <div class="frames">
+              <div class="frame"></div><div class="frame event" data-label="pass"></div><div class="frame"></div>
+              <div class="frame"></div><div class="frame event" data-label="drive"></div><div class="frame"></div>
+              <div class="frame"></div><div class="frame event" data-label="cross"></div><div class="frame"></div>
+              <div class="frame"></div><div class="frame event" data-label="header"></div><div class="frame"></div>
+              <div class="frame"></div><div class="frame"></div><div class="frame"></div>
+              <div class="frame event" data-label="shot"></div><div class="frame"></div><div class="frame"></div>
+              <div class="frame"></div><div class="frame event" data-label="goal"></div><div class="frame"></div>
+              <div class="frame"></div><div class="frame"></div><div class="frame"></div>
+            </div>
+          </div>
+          <div class="playhead-lane"><div class="playhead"></div></div>
         </div>
         <div class="ticks mono"><span>00:00:00</span><span>00:00:12</span><span>00:00:24</span></div>
         <p class="strip-caption">
-          Precise event spotting: finding the exact frame where each action happens in a sports video.
+          Precise event spotting: understanding events in video at the frame level, pinpointing the
+          exact frame each one happens. Sports video, such as table tennis and soccer, is one example.
         </p>
       </div>
     </div>
@@ -720,7 +771,7 @@
             <div class="research-item">
               <h3>Precise Event Spotting &amp; Tracking</h3>
               <p>
-                Finding the exact frame of each action in sports video, and tracking small, fast
+                Localising events in video to the exact frame, and tracking small, fast
                 objects such as the ball through occlusion.
               </p>
             </div>
