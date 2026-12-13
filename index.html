@@ -499,7 +499,7 @@
     /* ---------- Video QA demo (illustrative) ---------- */
 
     .vlm-demo {
-      margin-top: 40px;
+      margin-top: 20px;
       border: 1px solid var(--line);
       background: var(--surface);
       border-radius: 6px;
@@ -516,6 +516,14 @@
       border-bottom: 1px solid var(--line);
       font-size: 0.72rem;
       color: var(--muted);
+    }
+
+    .vlm-caption {
+      margin: 0 16px;
+      padding: 12px 0 14px;
+      border-top: 1px dashed var(--line);
+      color: var(--muted);
+      font-size: 0.86rem;
     }
 
     .vlm-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -920,8 +928,8 @@
     </header>
 
     <!-- ========== Frame strip ========== -->
-    <div class="container strip-wrap" aria-hidden="true">
-      <div class="strip">
+    <div class="container strip-wrap">
+      <div class="strip" aria-hidden="true">
         <div class="viewers">
           <div class="viewer" data-scene="tt">
             <svg viewBox="0 0 160 100">
@@ -995,6 +1003,33 @@
           exact frame each one happens. Sports video, such as table tennis and soccer (animated above), is one example.
         </p>
       </div>
+      <div class="vlm-demo" id="vlm-demo">
+        <div class="vlm-head mono">
+          <span>Video question answering · illustrative example</span>
+          <div class="vlm-tabs" role="group" aria-label="Example questions">
+            <button type="button" data-q="0">Longest rally</button>
+            <button type="button" data-q="1">Timeout</button>
+            <button type="button" data-q="2">Shots on target</button>
+          </div>
+        </div>
+        <div class="vlm-body">
+          <div class="vlm-chat">
+            <div class="user"><span class="who mono">You</span><div class="bubble vlm-q"></div></div>
+            <ul class="vlm-steps mono"></ul>
+            <div class="model"><span class="who mono">Model</span><div class="bubble vlm-a"></div></div>
+          </div>
+          <div class="vlm-video" aria-hidden="true">
+            <div class="vlm-meta mono"><span class="vlm-clip"></span><span class="vlm-found"></span></div>
+            <div class="match-bar"><div class="vlm-bars"></div><div class="pin"></div><div class="scan"></div></div>
+            <div class="vlm-ticks mono"><span>00:00</span><span class="vlm-mid"></span><span class="vlm-end"></span></div>
+            <div class="vlm-zoom"><div class="cap mono"></div><div class="row"></div></div>
+          </div>
+        </div>
+        <p class="vlm-caption">
+          Vision-language models for long-form video: answering questions about a whole match by finding
+          the moments that matter. The match and answers here are made up for illustration.
+        </p>
+      </div>
     </div>
 
     <!-- ========== About ========== -->
@@ -1062,30 +1097,6 @@
                 Learning robust video representations from limited labels and large amounts of
                 unlabelled video.
               </p>
-            </div>
-          </div>
-
-          <div class="vlm-demo" id="vlm-demo">
-            <div class="vlm-head mono">
-              <span>Asking questions about a full match · illustrative example</span>
-              <div class="vlm-tabs" role="group" aria-label="Example questions">
-                <button type="button" data-q="0">Longest rally</button>
-                <button type="button" data-q="1">Timeout</button>
-                <button type="button" data-q="2">Shots on target</button>
-              </div>
-            </div>
-            <div class="vlm-body">
-              <div class="vlm-chat">
-                <div class="user"><span class="who mono">You</span><div class="bubble vlm-q"></div></div>
-                <ul class="vlm-steps mono"></ul>
-                <div class="model"><span class="who mono">Model</span><div class="bubble vlm-a"></div></div>
-              </div>
-              <div class="vlm-video" aria-hidden="true">
-                <div class="vlm-meta mono"><span class="vlm-clip"></span><span class="vlm-found"></span></div>
-                <div class="match-bar"><div class="vlm-bars"></div><div class="pin"></div><div class="scan"></div></div>
-                <div class="vlm-ticks mono"><span>00:00</span><span class="vlm-mid"></span><span class="vlm-end"></span></div>
-                <div class="vlm-zoom"><div class="cap mono"></div><div class="row"></div></div>
-              </div>
             </div>
           </div>
         </div>
